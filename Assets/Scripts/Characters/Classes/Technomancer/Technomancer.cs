@@ -37,7 +37,10 @@ namespace Arcane.Characters.Classes.Technomancer
             {
                 _overclockActive = true;
                 Debug.Log("[Technomancer] Overclock activated!");
-                // TODO: signal to EnergySystem to halve next action cost
+                // Design note: EnergySystem will need to check IsOverclockActive via a
+                // registered IPassiveCostModifier interface (or a PassiveModifierEvent)
+                // before deducting the cost of an action.  This keeps the coupling
+                // event-driven rather than EnergySystem knowing about Technomancer directly.
             }
             else if (!shouldOverclock && _overclockActive)
             {

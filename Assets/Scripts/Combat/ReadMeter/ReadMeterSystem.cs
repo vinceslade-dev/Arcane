@@ -11,8 +11,10 @@ namespace Arcane.Combat.ReadMeter
     /// </summary>
     public class ReadMeterSystem
     {
-        private const float Max = 100f;
-        private const float Min =   0f;
+        private const float Max           = 100f;
+        private const float Min           =   0f;
+        private const float GainOnWin     =  15f;
+        private const float GainOnClash   =   5f;
 
         private float _valueA;
         private float _valueB;
@@ -43,15 +45,15 @@ namespace Arcane.Combat.ReadMeter
 
             // Winning player gains read.
             if (winnerId == _playerAId)
-                AddRead(_playerAId, ref _valueA, gain: 15f);
+                AddRead(_playerAId, ref _valueA, gain: GainOnWin);
             else if (winnerId == _playerBId)
-                AddRead(_playerBId, ref _valueB, gain: 15f);
+                AddRead(_playerBId, ref _valueB, gain: GainOnWin);
 
             if (evt.Outcome == ResolutionOutcome.Clash)
             {
                 // Both players gain a small amount for being in sync.
-                AddRead(_playerAId, ref _valueA, gain: 5f);
-                AddRead(_playerBId, ref _valueB, gain: 5f);
+                AddRead(_playerAId, ref _valueA, gain: GainOnClash);
+                AddRead(_playerBId, ref _valueB, gain: GainOnClash);
             }
         }
 

@@ -12,8 +12,9 @@ namespace Arcane.Combat.Pressure
     /// </summary>
     public class PressureSystem
     {
-        public const float MaxPressure = 100f;
-        private const float DecayPerWin = 20f;
+        public const float MaxPressure    = 100f;
+        private const float DecayPerWin   =  20f;
+        private const float CriticalRatio =   0.75f;  // pressure >= 75 % = critical
 
         private float _pressureA;
         private float _pressureB;
@@ -70,7 +71,7 @@ namespace Arcane.Combat.Pressure
         /// Used by the AI and potentially to modify available actions.
         /// </summary>
         public bool IsCritical(string playerId) =>
-            GetValue(playerId) >= MaxPressure * 0.75f;
+            GetValue(playerId) >= MaxPressure * CriticalRatio;
 
         public float GetValue(string playerId) =>
             playerId == _playerAId ? _pressureA : _pressureB;

@@ -40,9 +40,13 @@ namespace Arcane.Combat.Momentum
             Decay(ref _valueA, _playerAId);
             Decay(ref _valueB, _playerBId);
 
-            if (evt.WinnerId == _playerAId)
+            string winnerId = evt.Outcome == ResolutionOutcome.AttackerWins ? evt.AttackerId
+                            : evt.Outcome == ResolutionOutcome.DefenderWins ? evt.DefenderId
+                            : null;
+
+            if (winnerId == _playerAId)
                 Shift(_playerAId, ref _valueA, +20f);
-            else if (evt.WinnerId == _playerBId)
+            else if (winnerId == _playerBId)
                 Shift(_playerBId, ref _valueB, +20f);
         }
 

@@ -24,7 +24,7 @@ namespace Arcane.AI.PracticeMode
         private readonly PatternTracker _patternTracker;
         private readonly Difficulty     _difficulty;
 
-        private string[] _availableActions;
+        private const float MasterExploitChance = 0.7f;  // 70 % exploit, 30 % random
 
         public PracticeAI(
             string aiId,
@@ -86,8 +86,9 @@ namespace Arcane.AI.PracticeMode
 
         private string ChooseMaster()
         {
-            // 70 % exploit, 30 % random (prevents being read by the player)
-            return Random.value < 0.7f ? ChooseAdept() : ChooseRandom();
+            // Exploit the human's pattern MasterExploitChance of the time;
+            // the remainder is random to avoid being read back.
+            return Random.value < MasterExploitChance ? ChooseAdept() : ChooseRandom();
         }
     }
 }
