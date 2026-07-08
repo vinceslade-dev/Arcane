@@ -26,19 +26,25 @@ namespace Arcane.Combat.ReadMeter
             _playerBId = playerBId;
 
             GameEvents.Subscribe<ActionsResolvedEvent>(OnActionsResolved);
+            GameEvents.Subscribe<ReadMeterDeltaEvent>(OnReadMeterDelta);
         }
 
         public void Dispose()
         {
             GameEvents.Unsubscribe<ActionsResolvedEvent>(OnActionsResolved);
+            GameEvents.Unsubscribe<ReadMeterDeltaEvent>(OnReadMeterDelta);
         }
 
         private void OnActionsResolved(ActionsResolvedEvent evt)
         {
-            // Winning player gains read; losing player loses a smaller amount.
-            if (evt.WinnerId == _playerAId)
+            string winnerId = evt.Outcome == ResolutionOutcome.AttackerWins ? evt.AttackerId
+                            : evt.Outcome == ResolutionOutcome.DefenderWins ? evt.DefenderId
+                            : null;
+
+            // Winning player gains read.
+            if (winnerId == _playerAId)
                 AddRead(_playerAId, ref _valueA, gain: 15f);
-            else if (evt.WinnerId == _playerBId)
+            else if (winnerId == _playerBId)
                 AddRead(_playerBId, ref _valueB, gain: 15f);
 
             if (evt.Outcome == ResolutionOutcome.Clash)
@@ -47,6 +53,14 @@ namespace Arcane.Combat.ReadMeter
                 AddRead(_playerAId, ref _valueA, gain: 5f);
                 AddRead(_playerBId, ref _valueB, gain: 5f);
             }
+        }
+
+        private void OnReadMeterDelta(ReadMeterDeltaEvent evt)
+        {
+            if (evt.PlayerId == _playerAId)
+                AddRead(_playerAId, ref _valueA, gain: evt.Delta);
+            else if (evt.PlayerId == _playerBId)
+                AddRead(_playerBId, ref _valueB, gain: evt.Delta);
         }
 
         private void AddRead(string playerId, ref float value, float gain)

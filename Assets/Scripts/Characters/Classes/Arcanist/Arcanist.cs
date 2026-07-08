@@ -28,13 +28,18 @@ namespace Arcane.Characters.Classes.Arcanist
 
         private void OnActionsResolved(ActionsResolvedEvent evt)
         {
-            if (evt.WinnerId != CharacterId) return;
+            bool wonExchange = evt.Outcome == ResolutionOutcome.AttackerWins
+                               ? evt.AttackerId == CharacterId
+                               : evt.Outcome == ResolutionOutcome.DefenderWins && evt.DefenderId == CharacterId;
 
-            // Passive: bonus Read on a successful counter
-            GameEvents.Publish(new ReadMeterChangedEvent
+            if (!wonExchange) return;
+
+            // Passive: bonus Read on a successful counter.
+            // Published as a delta; ReadMeterSystem will add it to the current value.
+            GameEvents.Publish(new ReadMeterDeltaEvent
             {
                 PlayerId = CharacterId,
-                NewValue = InsightBonus   // ReadMeterSystem will add this on top
+                Delta    = InsightBonus
             });
         }
 

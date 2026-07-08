@@ -36,13 +36,17 @@ namespace Arcane.Combat.Pressure
 
         private void OnActionsResolved(ActionsResolvedEvent evt)
         {
-            if (evt.WinnerId == _playerAId)
+            string winnerId = evt.Outcome == ResolutionOutcome.AttackerWins ? evt.AttackerId
+                            : evt.Outcome == ResolutionOutcome.DefenderWins ? evt.DefenderId
+                            : null;
+
+            if (winnerId == _playerAId)
             {
                 // A wins: A relieves pressure, B gains pressure
                 Apply(_playerBId, ref _pressureB,  evt.DamageDealt * 0.3f);
                 Relieve(_playerAId, ref _pressureA, DecayPerWin);
             }
-            else if (evt.WinnerId == _playerBId)
+            else if (winnerId == _playerBId)
             {
                 Apply(_playerAId, ref _pressureA,  evt.DamageDealt * 0.3f);
                 Relieve(_playerBId, ref _pressureB, DecayPerWin);

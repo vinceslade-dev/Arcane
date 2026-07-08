@@ -1,3 +1,4 @@
+using Arcane.Core.Services;
 using UnityEngine;
 
 namespace Arcane.Core.Bootstrap

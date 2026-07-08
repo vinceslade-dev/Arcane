@@ -93,6 +93,16 @@ namespace Arcane.Core.Events
         public string OpponentPatternId;
     }
 
+    /// <summary>
+    /// Requests the ReadMeterSystem add a delta to a player's meter
+    /// rather than set it to an absolute value.  Used by character passives.
+    /// </summary>
+    public struct ReadMeterDeltaEvent
+    {
+        public string PlayerId;
+        public float  Delta;
+    }
+
     public enum ResolutionOutcome
     {
         AttackerWins,
